@@ -1,0 +1,26 @@
+[project]
+name = "sniff"
+version = "0.1.0"
+description = "Analyzing ipt competence profiles"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "beautifulsoup4",
+    "jupyterlab",
+    "matplotlib",
+    "pandas",
+    "pypandoc",
+    "requests",
+    "seaborn",
+    "spacy>=3.8,<3.9",
+    "tqdm",
+    "wordcloud",
+    "de-core-news-sm",
+]
+
+[tool.uv]
+# This is a collection of notebooks, not an installable package.
+package = false
+
+[tool.uv.sources]
+de-core-news-sm = { url = "https://github.com/explosion/spacy-models/releases/download/de_core_news_sm-3.8.0/de_core_news_sm-3.8.0-py3-none-any.whl" }
