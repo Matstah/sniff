@@ -1,46 +1,15 @@
 # sniff - analyzing ipt competence profiles
 ![](assets/sniff.png)
 
-(yes, I stole this graphics from Google)
-
-## About
-What are those juicy competence profiles of ipt folks hiding?
-
-## Installation
-
-### Prerequisites
-- [mise](https://mise.jdx.dev) - installs the right python, [uv](https://docs.astral.sh/uv/) and pandoc for this project like a boss (`curl https://mise.run | sh` or `brew install mise`, then [activate it in your shell](https://mise.jdx.dev/getting-started.html#activate-mise))
-
-### Set up the environment
-1. Clone the repo
+## Setup
+Needs [mise](https://mise.jdx.dev) (activated in your shell). It provides python, uv and pandoc (pypandoc needs pandoc to read the .docx files).
 ```sh
-git clone https://github.com/Matstah/sniff.git
-cd sniff
+mise trust && mise install
+mise run setup   # uv sync, also pulls the German spaCy model (de_core_news_sm)
+mise run lab     # jupyter lab
 ```
-2. Install the tools (python, uv, pandoc) defined in `mise.toml`
-```sh
-mise trust
-mise install
-```
-3. Install the python dependencies (including the German spaCy model) into `.venv` with uv
-```sh
-mise run setup   # same as: uv sync
-```
-With mise activated, the `.venv` is activated automatically whenever you `cd` into the project.
+Add dependencies with `uv add <package>`, not pip, so `uv.lock` stays in sync.
 
-To add a dependency, use `uv add <package>` so `pyproject.toml` and `uv.lock` stay in sync.
-
-If you are lame, you can also of course do everything with your system  
-python installation, use your system pip, fuck everything up and end up in dependency hell.
-
-### Getting started
-#### Getting the data ready
-Go download the competence profile folder from GDrive and put all the .docx  
-files into the folder `~/competence_profiles`.
-
-#### Running the notebooks
-There is a **notebooks** folder holding all the jupyter notebooks with deeeeeeeep insights. Go run them:  
-Start jupyter lab with
-```sh
-mise run lab   # same as: uv run jupyter lab
-```
+## Data (not in the repo)
+- **Competence profiles:** download the folder from GDrive. The notebook expects files named `Competence Profile_<SHORTNAME>.docx` and reads them from `COMPETENCE_PROFILES_DICT_PATH`, which is hardcoded in `notebooks/data_exploration.ipynb`. Point it at your copy.
+- **Peer info:** in prisma, open DevTools (F12), load `peers`, copy the `graphql` response and save it as `notebooks/prisma_peers_graphql.json`.
