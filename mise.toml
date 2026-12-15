@@ -1,0 +1,22 @@
+# Tool versions and tasks for this project, managed by mise (https://mise.jdx.dev).
+# Run `mise install` once, then `mise run setup`.
+
+[tools]
+python = "3.12"
+uv = "latest"
+pandoc = "latest" # needed by pypandoc to convert the .docx competence profiles
+
+[env]
+# Create and auto-activate the uv-managed virtual environment when entering the folder.
+_.python.venv = { path = ".venv", create = true }
+
+# Make uv use the python installed by mise instead of downloading its own.
+UV_PYTHON_DOWNLOADS = "never"
+
+[tasks.setup]
+description = "Install python dependencies (incl. the German spaCy model) into .venv"
+run = "uv sync"
+
+[tasks.lab]
+description = "Start jupyter lab"
+run = "uv run jupyter lab"

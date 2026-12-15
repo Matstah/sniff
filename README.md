@@ -9,23 +9,26 @@ What are those juicy competence profiles of ipt folks hiding?
 ## Installation
 
 ### Prerequisites
-- [pyenv](https://github.com/pyenv/pyenv) - to manage your local python versions like a boss, easy to install via [pyenv-installer](https://github.com/pyenv/pyenv-installer) (check common build problems if issues arise)
-- [pipenv](https://github.com/pypa/pipenv) - to manage dependencies in virtual environments with joy
+- [mise](https://mise.jdx.dev) - installs the right python, [uv](https://docs.astral.sh/uv/) and pandoc for this project like a boss (`curl https://mise.run | sh` or `brew install mise`, then [activate it in your shell](https://mise.jdx.dev/getting-started.html#activate-mise))
 
-### Create pipenv environment and install dependencies
+### Set up the environment
 1. Clone the repo
 ```sh
-git clone https://github.com/matthaeusheer/sniff.git
-```
-2. Install python dependencies via `pipenv` (check prerequisites before)
-```sh
+git clone https://github.com/Matstah/sniff.git
 cd sniff
-pipenv install
 ```
-3. Active virtual environment
+2. Install the tools (python, uv, pandoc) defined in `mise.toml`
 ```sh
-pipenv shell
+mise trust
+mise install
 ```
+3. Install the python dependencies (including the German spaCy model) into `.venv` with uv
+```sh
+mise run setup   # same as: uv sync
+```
+With mise activated, the `.venv` is activated automatically whenever you `cd` into the project.
+
+To add a dependency, use `uv add <package>` so `pyproject.toml` and `uv.lock` stay in sync.
 
 If you are lame, you can also of course do everything with your system  
 python installation, use your system pip, fuck everything up and end up in dependency hell.
@@ -37,11 +40,7 @@ files into the folder `~/competence_profiles`.
 
 #### Running the notebooks
 There is a **notebooks** folder holding all the jupyter notebooks with deeeeeeeep insights. Go run them:  
-Having the pipenv environment activated by running
-```
-pipenv shell
-```
-you can then run the jupyter lab with
-```
-jupyter lab
+Start jupyter lab with
+```sh
+mise run lab   # same as: uv run jupyter lab
 ```

@@ -2,3 +2,5 @@
 .ipynb_checkpoints
 .DS_Store
 notebooks/prisma_peers_graphql.json
+.venv
+__pycache__
